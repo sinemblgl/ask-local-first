@@ -10,9 +10,9 @@ const searchSchema = z.object({ q: z.string().optional().default("") });
 
 export const Route = createFileRoute("/search")({
   validateSearch: searchSchema,
-  head: ({ match }) => ({
+  head: () => ({
     meta: [
-      { title: `${(match.search as { q?: string }).q || "Ask"} — AskLocal` },
+      { title: "Ask AI — AskLocal" },
       { name: "description", content: "AI-powered answers about local businesses with cited sources." },
     ],
   }),
