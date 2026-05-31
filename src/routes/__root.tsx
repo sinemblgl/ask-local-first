@@ -77,14 +77,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "AskLocal — Ask anything about local businesses" },
+      { name: "description", content: "AI-powered local discovery. Ask one question, get everything you need to know about hair salons, dentists, restaurants, gyms and more." },
+      { name: "author", content: "AskLocal" },
+      { property: "og:title", content: "AskLocal — Ask anything about local businesses" },
+      { property: "og:description", content: "AI-powered local discovery. Ask one question, get everything you need to know." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@asklocal" },
+
     ],
     links: [
       {
