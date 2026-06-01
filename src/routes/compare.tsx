@@ -5,9 +5,22 @@ import { useResolvedCity, useResolvedPersona } from "@/lib/city-context";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { compareBusinesses } from "@/lib/ai.functions";
-import { Sparkles, GitCompare, Star } from "lucide-react";
+import { Sparkles, GitCompare, Star, UtensilsCrossed, Scissors, Coffee, Dumbbell, Stethoscope, Wrench } from "lucide-react";
 import { z } from "zod";
 import ReactMarkdown from "react-markdown";
+
+type CatKey = "all" | "Restaurant" | "Café" | "Hair Salon" | "Gym" | "Dentist" | "Other";
+const CATEGORIES: { key: CatKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { key: "all", label: "All", icon: Sparkles },
+  { key: "Restaurant", label: "Restaurants", icon: UtensilsCrossed },
+  { key: "Café", label: "Cafés", icon: Coffee },
+  { key: "Hair Salon", label: "Beauty & hair", icon: Scissors },
+  { key: "Gym", label: "Gyms", icon: Dumbbell },
+  { key: "Dentist", label: "Dentists", icon: Stethoscope },
+  { key: "Other", label: "Other", icon: Wrench },
+];
+const KNOWN_CATS = new Set(["Restaurant", "Café", "Hair Salon", "Gym", "Dentist"]);
+
 
 const schema = z.object({ ids: z.string().optional().default("") });
 
