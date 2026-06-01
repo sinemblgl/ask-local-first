@@ -57,7 +57,6 @@ const iconMap = {
 function Index() {
   const navigate = useNavigate();
   const city = useResolvedCity();
-  const local = businessesIn(city.id).slice(0, 6);
   const trending = trendingQuestionsByCity[city.id] ?? [];
   const examples = exampleQuestionsByCity[city.id] ?? [];
 
