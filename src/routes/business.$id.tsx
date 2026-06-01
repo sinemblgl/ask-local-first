@@ -148,7 +148,7 @@ function BusinessPage() {
             {b.signatureDishes && b.signatureDishes.length > 0 && (
               <Section title="Signature">
                 <ul className="text-sm space-y-1.5">
-                  {b.signatureDishes.map((s) => (
+                  {b.signatureDishes.map((s: string) => (
                     <li key={s} className="flex items-center gap-2">
                       <Sparkles className="h-3.5 w-3.5 text-primary" /> {s}
                     </li>
