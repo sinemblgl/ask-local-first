@@ -1,11 +1,25 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useCity } from "@/lib/city-context";
 import { cities, personas } from "@/lib/cities";
 import { MapPin, X } from "lucide-react";
 
 export function CityPickerModal() {
   const { cityId, setCity, personaId, setPersona, ready } = useCity();
-  const open = ready && !cityId;
+  const [forceOpen, setForceOpen] = useState(false);
+
+  // Honor ?pickCity=1 in URL so the "change" link reopens this modal.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const check = () => {
+      const sp = new URLSearchParams(window.location.search);
+      setForceOpen(sp.get("pickCity") === "1");
+    };
+    check();
+    window.addEventListener("popstate", check);
+    return () => window.removeEventListener("popstate", check);
+  }, []);
+
+  const open = ready && (!cityId || forceOpen);
 
   useEffect(() => {
     if (open) document.body.style.overflow = "hidden";
@@ -15,11 +29,31 @@ export function CityPickerModal() {
     };
   }, [open]);
 
+  const close = () => {
+    setForceOpen(false);
+    if (typeof window !== "undefined" && window.location.search.includes("pickCity")) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("pickCity");
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
+
   if (!open) return null;
+
+
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4">
       <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-elegant p-6 sm:p-8">
+        {cityId && (
+          <button
+            onClick={close}
+            className="absolute top-4 right-4 h-9 w-9 inline-flex items-center justify-center rounded-lg hover:bg-muted"
+            aria-label="Close"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
         <div className="flex items-center gap-2 text-xs font-medium text-primary uppercase tracking-wider">
           <MapPin className="h-4 w-4" /> Welcome to AskLocal
         </div>
@@ -34,7 +68,11 @@ export function CityPickerModal() {
           {cities.map((c) => (
             <button
               key={c.id}
-              onClick={() => setCity(c.id)}
+              onClick={() => {
+                setCity(c.id);
+                close();
+              }}
+
               className={`group relative overflow-hidden rounded-2xl border text-left transition-all hover:-translate-y-0.5 hover:shadow-elegant ${
                 c.priority ? "border-primary/40" : "border-border"
               }`}
