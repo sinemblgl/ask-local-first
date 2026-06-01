@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { LocalsPick } from "@/components/site/LocalsPick";
 import { SearchBar } from "@/components/site/SearchBar";
 import { BusinessCard } from "@/components/site/BusinessCard";
 import {
