@@ -26,7 +26,7 @@ export const cities: City[] = [
     tagline: "Alentejo's UNESCO capital — our most detailed city",
     priority: true,
     image:
-      "https://images.unsplash.com/photo-1591266065171-67d24834c4ce?w=800&q=80",
+      "https://images.unsplash.com/photo-1558102822-da570eb113c8?w=1200&q=80",
   },
   {
     id: "lisbon",
