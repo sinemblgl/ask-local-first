@@ -1,11 +1,25 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useCity } from "@/lib/city-context";
 import { cities, personas } from "@/lib/cities";
 import { MapPin, X } from "lucide-react";
 
 export function CityPickerModal() {
   const { cityId, setCity, personaId, setPersona, ready } = useCity();
-  const open = ready && !cityId;
+  const [forceOpen, setForceOpen] = useState(false);
+
+  // Honor ?pickCity=1 in URL so the "change" link reopens this modal.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const check = () => {
+      const sp = new URLSearchParams(window.location.search);
+      setForceOpen(sp.get("pickCity") === "1");
+    };
+    check();
+    window.addEventListener("popstate", check);
+    return () => window.removeEventListener("popstate", check);
+  }, []);
+
+  const open = ready && (!cityId || forceOpen);
 
   useEffect(() => {
     if (open) document.body.style.overflow = "hidden";
@@ -15,7 +29,18 @@ export function CityPickerModal() {
     };
   }, [open]);
 
+  const close = () => {
+    setForceOpen(false);
+    if (typeof window !== "undefined" && window.location.search.includes("pickCity")) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("pickCity");
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
+
   if (!open) return null;
+
+
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm p-4">
