@@ -136,30 +136,8 @@ function Index() {
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="font-display text-3xl sm:text-4xl">Loved by locals in {city.name}</h2>
-              <p className="text-muted-foreground mt-1">
-                Real businesses with honest, lived-experience summaries.
-              </p>
-            </div>
-          </div>
-          {local.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Our {city.name} dataset is still growing. Ask the AI anything — it'll be honest about
-              what it knows.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {local.map((b) => (
-                <BusinessCard key={b.id} b={b} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      <LocalsPick cityId={city.id} cityName={city.name} />
+
 
       <section className="border-t border-border bg-muted/30">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
