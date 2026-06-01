@@ -11,6 +11,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CityProvider } from "@/lib/city-context";
+import { CityPickerModal } from "@/components/site/CityPickerModal";
 
 function NotFoundComponent() {
   return (
@@ -119,8 +121,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <CityProvider>
+        <Outlet />
+        <CityPickerModal />
+      </CityProvider>
     </QueryClientProvider>
   );
 }
