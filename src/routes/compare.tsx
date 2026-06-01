@@ -44,9 +44,22 @@ function ComparePage() {
   const [verdict, setVerdict] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [cat, setCat] = useState<CatKey>("all");
   const fn = useServerFn(compareBusinesses);
 
-  const all = businessesIn(city.id);
+  const all = businessesIn(city.id).filter((b) => {
+    if (cat === "all") return true;
+    if (cat === "Other") return !KNOWN_CATS.has(b.category);
+    return b.category === cat;
+  });
+
+  // group filtered list by category for clarity
+  const grouped = all.reduce<Record<string, typeof all>>((acc, b) => {
+    const key = KNOWN_CATS.has(b.category) ? b.category : "Other";
+    (acc[key] ||= []).push(b);
+    return acc;
+  }, {});
+
 
   const toggle = (id: string) => {
     setSelected((s) =>
