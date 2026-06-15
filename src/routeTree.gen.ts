@@ -15,7 +15,6 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as QaRouteImport } from './routes/qa'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as DeckRouteImport } from './routes/deck'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CompareRouteImport } from './routes/compare'
@@ -51,11 +50,6 @@ const PricingRoute = PricingRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DeckRoute = DeckRouteImport.update({
-  id: '/deck',
-  path: '/deck',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -95,7 +89,6 @@ export interface FileRoutesByFullPath {
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
-  '/deck': typeof DeckRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/qa': typeof QaRoute
@@ -110,7 +103,6 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
-  '/deck': typeof DeckRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/qa': typeof QaRoute
@@ -126,7 +118,6 @@ export interface FileRoutesById {
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
-  '/deck': typeof DeckRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
   '/qa': typeof QaRoute
@@ -143,7 +134,6 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/dashboard'
-    | '/deck'
     | '/login'
     | '/pricing'
     | '/qa'
@@ -158,7 +148,6 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/dashboard'
-    | '/deck'
     | '/login'
     | '/pricing'
     | '/qa'
@@ -173,7 +162,6 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/dashboard'
-    | '/deck'
     | '/login'
     | '/pricing'
     | '/qa'
@@ -189,7 +177,6 @@ export interface RootRouteChildren {
   CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
-  DeckRoute: typeof DeckRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
   QaRoute: typeof QaRoute
@@ -243,13 +230,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/deck': {
-      id: '/deck'
-      path: '/deck'
-      fullPath: '/deck'
-      preLoaderRoute: typeof DeckRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -301,7 +281,6 @@ const rootRouteChildren: RootRouteChildren = {
   CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
-  DeckRoute: DeckRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
   QaRoute: QaRoute,
@@ -313,13 +292,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
