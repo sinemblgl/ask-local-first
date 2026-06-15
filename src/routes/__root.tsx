@@ -83,15 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "AI-powered local discovery. Ask one question, get everything you need to know about hair salons, dentists, restaurants, gyms and more." },
       { name: "author", content: "AskLocal" },
       { property: "og:title", content: "AskLocal — Ask anything about local businesses" },
-      { property: "og:description", content: "AI-powered local discovery. Ask one question, get everything you need to know about hair salons, dentists, restaurants, gyms and more." },
+      { property: "og:description", content: "AI-powered local discovery. Ask one question, get everything you need to know." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@asklocal" },
 
-      { name: "twitter:title", content: "AskLocal — Ask anything about local businesses" },
-      { name: "twitter:description", content: "AI-powered local discovery. Ask one question, get everything you need to know about hair salons, dentists, restaurants, gyms and more." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/390e8414-a60f-445c-814d-efb2880d7b5f/id-preview-80229781--e38033ca-c1be-44c6-94d3-0cc3bc75c51b.lovable.app-1780291448460.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/390e8414-a60f-445c-814d-efb2880d7b5f/id-preview-80229781--e38033ca-c1be-44c6-94d3-0cc3bc75c51b.lovable.app-1780291448460.png" },
     ],
     links: [
       {
